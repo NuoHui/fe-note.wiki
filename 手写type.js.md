@@ -13,6 +13,7 @@ function type (x, strict = false) {
   }
   let cls, clsLow
   try {
+    // IE6+以上使用toString检查
     cls = toString.call(x).slice(8, -1)
     clsLow = cls.toLowerCase()
   } catch (error) {
