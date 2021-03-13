@@ -21,7 +21,7 @@ function type (x, strict = false) {
     return 'object'
   }
   if (clsLow !== 'object') {
-    // typeof String(1) = 'string' typeof new String(1) = 'object'
+    // typeof String(1) ==== 'string'，但是 typeof new String(1) ==== 'object'
     if (strict && (clsLow === 'number' || clsLow === 'string' || clsLow === 'boolean')) {
       return cls
     }
