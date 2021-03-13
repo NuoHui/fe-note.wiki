@@ -17,13 +17,12 @@ function yellow () {
 function run (timer, light) {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
-      if (light === 'red') {
-        red()
-      } else if (light === 'green') {
-        green()
-      } else if (light === 'yellow') {
-        yellow()
+      const mapFx = {
+        'red': red,
+        'green': green,
+        'yellow': yellow
       }
+      mapFx[light]()
       resolve()
     }, timer)
   })
