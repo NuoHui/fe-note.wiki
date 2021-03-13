@@ -1,9 +1,9 @@
 ```javascript
 Function.prototype.apply = Function.prototype.apply || function customApply (context, argsArray) {
-    if (typeof argsArray === undefined || argsArray === null) {
+    if (typeof argsArray === 'undefined' || argsArray === null) {
       argsArray = []
     }
-    if (typeof context === undefined || context === null) {
+    if (typeof context === 'undefined' || context === null) {
       context = window
     }
     context = new Object(context)
