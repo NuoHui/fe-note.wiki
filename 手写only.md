@@ -6,18 +6,22 @@ const o = {
 }
 
 // 根据给定的属性筛选器，返回新对象
-function only (obj = {}, keys) {
-  if (typeof keys === 'string') {
-    keys = keys.split(/ +/)
-  }
-  return keys.reduce(function (acce, key) {
-    if (o[key] == null) {
-      return acce
+function only (obj, keys) {
+    if (typeof obj !== 'object' && obj !== null) {
+        obj = {}
     }
-    acce[key] = obj[key]
-    return acce
-  }, {})
-}
+    if (typeof keys === 'string') {
+        keys = keys.split(/ +/)
+    }
+    return keys.reduce((acce, val) => {
+        if (obj[val] === null) {
+            // 跳过继续返回
+            return acce
+        }
+        acce[val] = obj[val]
+        return acce
+    }, {})
+} 
 
 console.log(only(o, ['a', 'b']), '==', only(o, 'a b'))
 ```
