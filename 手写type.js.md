@@ -1,7 +1,7 @@
 ```javascript
 function type (x, strict = false) {
   strict = !!strict
-  const toString = String.prototype.toString
+  const toString = Object.prototype.toString
   // fix typeof null === 'object'
   if (x === null) {
     return 'null'
