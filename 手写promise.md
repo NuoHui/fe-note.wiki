@@ -1,11 +1,12 @@
 ```javascript
+
 function Promise(executor) {
   const self = this;
   this.status = "pending";
   this.value = null;
   this.reason = null;
-  this.onfulfilledFunc = Function.prototype;
-  this.onrejectedFunc = Function.prototype;
+  this.onfulfilledArray = [];
+  this.onrejectedArray = [];
 
   // 因为resolve、reject可能在不确定环境下调用
   // 使用箭头函数保证this执行的正确性
@@ -19,7 +20,7 @@ function Promise(executor) {
         this.value = value;
         this.status = "fulfilled";
         // 异步执行时候手动触发
-        this.onfulfilledFunc(this.value);
+        this.onfulfilledArray.forEach(func => func(value))
       }
     });
   };
@@ -31,11 +32,15 @@ function Promise(executor) {
         this.reason = reason;
         this.status = "rejected";
         // 异步执行时候手动触发
-        this.onrejectedFunc(this.reason);
+        this.onrejectedArray.forEach(func => func(reason))
       }
     });
   };
-  executor(resolve, reject);
+  try {
+    executor(resolve, reject);
+  } catch (error) {
+    reject(error)
+  }
 }
 
 Promise.prototype.then = function (onfulfilled, onrejected) {
@@ -56,8 +61,8 @@ Promise.prototype.then = function (onfulfilled, onrejected) {
 
   // 支持executor内执行异步逻辑
   if (this.status === "pending") {
-    this.onfulfilledFunc = onfulfilled;
-    this.onrejectedFunc = onrejected;
+    this.onfulfilledArray.push(onfulfilled);
+    this.onrejectedArray.push(onrejected);
   }
 };
 
@@ -72,10 +77,14 @@ let p = new Promise((resolve, reject) => {
 });
 
 p.then(
-  (data) => console.log(data),
+  (data) => console.log('1 ' + data),
   (reason) => console.log(reason)
 );
 
-console.log("start");
+p.then(
+  (data) => console.log('2 ' + data),
+  (reason) => console.log(reason)
+);
 
+// console.log("start");
 ```
